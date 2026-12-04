@@ -63,9 +63,134 @@
       height: auto;
       background: white;
     }
+
+	/* Fixed video size for mean and modes sections */
+
+	#mean-results .research-video-card video,
+	#mode-results .research-video-card video {
+    	display: block;
+    	width: 100%;
+    	height: 300px;
+    	object-fit: contain;
+    	object-position: center bottom;
+   	 background: white;
+	}
+
     @media screen and (max-width: 767px) {
       .research-video-grid { grid-template-columns: 1fr; }
     }
+
+/* =========================================
+   Common alignment for all video sections
+   ========================================= */
+
+/* Center spatial registration and interpolation videos */
+
+#video-container_half {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    overflow: hidden;
+}
+
+#video-container_half video {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center center;
+}
+
+/* Center spatiotemporal geodesic video containers */
+
+#video-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    height: 350px;
+    margin: 0 auto;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-sizing: border-box;
+}
+
+/* Keep horizontal scrolling for geodesic videos */
+
+#video-container video {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    object-fit: contain;
+    object-position: center center;
+    background: white;
+}
+
+/* Align all statistical video grids */
+
+.research-video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Align individual video cards */
+
+.research-video-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Consistent label alignment */
+
+.research-video-label {
+    width: 100%;
+    min-height: 1.5em;
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+/* Equal video sizes and central alignment */
+
+#mean-results .research-video-card video,
+#mode-results .research-video-card video,
+#generated-results .research-video-card video {
+    display: block;
+    width: 100%;
+    height: 300px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center center;
+    background: white;
+}
+
+/* Responsive layout for mobile screens */
+
+@media screen and (max-width: 767px) {
+
+    .research-video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #video-container {
+        height: 250px;
+    }
+
+}
   </style>
 </head>
 <body>
