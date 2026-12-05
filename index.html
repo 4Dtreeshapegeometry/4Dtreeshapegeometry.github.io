@@ -191,6 +191,25 @@
     }
 
 }
+  
+    #spatial-results, #geodesic-results { margin: 3rem auto; max-width: 960px; text-align: center; }
+    .geodesic-carousel { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 12px; align-items: center; }
+    .geodesic-pair { min-width: 0; }
+    .geodesic-pair h4 { font-weight: 700; margin: 1rem 0 .4rem; }
+    .geodesic-pair p { margin-bottom: .6rem; }
+    .geodesic-pair video { display: block; width: 100%; height: 350px; object-fit: contain; background: white; margin: 0 auto; }
+    .geodesic-arrow { width: 44px; height: 44px; border: 1px solid #ddd; border-radius: 50%; background: white; color: #333; font-size: 28px; cursor: pointer; }
+    .geodesic-arrow:hover { background: #eee; }
+    .geodesic-arrow:disabled { opacity: .35; cursor: default; background: white; }
+    .geodesic-dots { display: flex; justify-content: center; gap: 10px; margin-top: 1rem; }
+    .geodesic-dot { width: 11px; height: 11px; padding: 0; border: 0; border-radius: 50%; background: #ccc; cursor: pointer; }
+    .geodesic-dot[aria-current="true"] { background: #444; }
+    @media (max-width: 767px) {
+      .geodesic-carousel { grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 4px; }
+      .geodesic-arrow { width: 32px; height: 32px; font-size: 22px; }
+      .geodesic-pair video { height: auto; }
+    }
+
   </style>
 </head>
 <body>
@@ -347,127 +366,126 @@
 
 <div class="container is-max-desktop">
 
-    <div class="column">
-	<h3 style="text-align: center; font-weight: bold;">Before spatial registration (geodesic shrinked)</h3>
-      <!-- Visual Effects. -->
-      <div class="column">
-        <div class="content">
-          
-        <div class="item item-shiba" id="video-container_half">
-          <video id="dollyzoom" id="myVideo" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/videos/sample1-before-registration-thin-ground-shadow.mp4"
-                    type="video/mp4">
-          </video>
-          
-          
-       
-          </div>
-        </div>
-      </div>
-      <!--/ Visual Effects. -->
-
-      <!-- Matting. -->
-      <div class="column">
-        <h3 style="text-align: center; font-weight: bold;">After spatial registration (natural geodesic)</h3>
-        <div class="columns is-centered">
-          <div class="column content">
-        <div class="item item-shiba" id="video-container_half">
-            <video id="matting-video" id="myVideo" autoplay controls muted loop playsinline height="100%">
-              <source src="./static/videos/videos/sample1-after-registration-thin-ground-shadow.mp4"
-                      type="video/mp4">
-            </video>
-            
-            
-        </div>
-          </div>
-
-        </div>
-      </div>
+<!-- Paired spatial registration carousel -->
+<section id="spatial-results" aria-labelledby="spatial-title">
+  <h3 class="title is-4" id="spatial-title">Spatial Registration</h3>
+  <p id="spatial-counter" aria-live="polite">Example 1 of 1</p>
+  <div class="geodesic-carousel">
+    <button type="button" class="geodesic-arrow" id="spatial-prev" aria-label="Previous spatial registration pair">&#8249;</button>
+    <div class="geodesic-pair">
+      <h4>Before spatial registration (geodesic shrinkage)</h4>
+      <video id="spatial-before" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/sample1-before-registration-thin-ground-shadow.mp4"></video>
+      <h4>After spatial registration (natural geodesic)</h4>
+      <video id="spatial-after" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/sample1-after-registration-thin-ground-shadow.mp4"></video>
     </div>
+    <button type="button" class="geodesic-arrow" id="spatial-next" aria-label="Next spatial registration pair">&#8250;</button>
+  </div>
+  <div class="geodesic-dots" id="spatial-dots"></div>
+</section>
+<script>
+(function () {
+  // Add additional before/after filename pairs here when available.
+  const pairs = [
+    ['sample1-before-registration-thin-ground-shadow.mp4', 'sample1-after-registration-thin-ground-shadow.mp4'],
+    // ['sample2-before-registration-thin-ground-shadow.mp4', 'sample2-after-registration-thin-ground-shadow.mp4'],
+  ];
+  const base = './static/videos/videos/';
+  const before = document.getElementById('spatial-before');
+  const after = document.getElementById('spatial-after');
+  const counter = document.getElementById('spatial-counter');
+  const dots = document.getElementById('spatial-dots');
+  const prev = document.getElementById('spatial-prev');
+  const next = document.getElementById('spatial-next');
+  let current = 0;
+  function updateUI() {
+    counter.textContent = 'Example ' + (current + 1) + ' of ' + pairs.length;
+    Array.from(dots.children).forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+  }
+  function showPair(index) {
+    const selected = (index + pairs.length) % pairs.length;
+    if (selected === current) return;
+    current = selected;
+    [before, after].forEach((video, i) => {
+      video.pause();
+      video.src = base + pairs[current][i];
+      video.load();
+      video.play().catch(() => {});
+    });
+    updateUI();
+  }
+  pairs.forEach((pair, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'geodesic-dot';
+    dot.setAttribute('aria-label', 'Show spatial registration example ' + (i + 1));
+    dot.addEventListener('click', () => showPair(i));
+    dots.appendChild(dot);
+  });
+  prev.disabled = next.disabled = pairs.length < 2;
+  prev.addEventListener('click', () => showPair(current - 1));
+  next.addEventListener('click', () => showPair(current + 1));
+  updateUI();
+})();
+</script>
 
- <!--/ geodesic. -->
-<div class="columns is-centered">
-      <div class="column is-full-width">
-        <h3 class="title is-4">4D Geodesic before spatiotemporal registration</h3>
-        <div class="content has-text-justified">
-          <p>
-           We notice significant shrinkage before spatiotemporal registration.
-          </p>
-        </div>
-     
-        <div class="item item-shiba" id="video-container">
-                  <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                    <source src="./static/videos/videos/geod_2_3_before_reg-ezgif.com-crop-video.mp4"
-                            type="video/mp4">
-                  </video>
-                  <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                    <source src="./static/videos/videos/geod_5_10_before_reg-ezgif.com-crop-video.mp4"
-                            type="video/mp4">
-                  </video>
-                  <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                    <source src="./static/videos/videos/geod_7_10_before_reg-ezgif.com-crop-video.mp4"
-                            type="video/mp4">
-                  </video>
-                  <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                    <source src="./static/videos/videos/geod_1_6_before_reg-ezgif.com-crop-video.mp4"
-                            type="video/mp4">
-                  </video>
-                  <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                    <source src="./static/videos/videos/geod_1_2_before_reg-ezgif.com-crop-video.mp4"
-                            type="video/mp4">
-                  </video>
-                  <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                    <source src="./static/videos/videos/geod_1_4_before_reg-ezgif.com-crop-video.mp4"
-                            type="video/mp4">
-                  </video>
-                </div>
-
-        <!--/ Re-rendering. -->
-
-      </div>
+ <!-- Paired 4D geodesic carousel -->
+<section id="geodesic-results" aria-labelledby="geodesic-title">
+  <h3 class="title is-4" id="geodesic-title">4D Geodesics before and after spatiotemporal registration</h3>
+  <p id="geodesic-counter" aria-live="polite">Tree pair 2–3 · Example 1 of 6</p>
+  <div class="geodesic-carousel">
+    <button type="button" class="geodesic-arrow" id="geodesic-prev" aria-label="Previous geodesic pair">&#8249;</button>
+    <div class="geodesic-pair">
+      <h4>Before spatiotemporal registration</h4>
+      <p>We notice significant shrinkage before spatiotemporal registration.</p>
+      <video id="geodesic-before" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/geod_2_3_before_reg-ezgif.com-crop-video.mp4"></video>
+      <h4>After spatiotemporal registration</h4>
+      <p>We notice natural deformation between two growing 4D plants after spatiotemporal registration.</p>
+      <video id="geodesic-after" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/geod_2_3_after_reg-ezgif.com-crop-video.mp4"></video>
     </div>
-	<!-- Re-rendering. -->
-    
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h3 class="title is-4">4D Geodesic after spatiotemporal registration</h3>
-        <div class="content has-text-justified">
-          <p>
-           We notice natural deforamtion between two growing 4D plants after spatiotemporal registration. 
-          </p>
-        </div>
-      
-     <div class="item item-shiba" id="video-container">
-               <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                 <source src="./static/videos/videos/geod_2_3_after_reg-ezgif.com-crop-video.mp4"
-                         type="video/mp4">
-               </video>
-               <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                 <source src="./static/videos/videos/geod_5_10_after_reg-ezgif.com-crop-video.mp4"
-                         type="video/mp4">
-               </video>
-               <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                 <source src="./static/videos/videos/geod_7_10_after_reg-ezgif.com-crop-video.mp4"
-                         type="video/mp4">
-               </video>
-               <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-                 <source src="./static/videos/videos/geod_1_6_after_reg-ezgif.com-crop-video.mp4"
-                         type="video/mp4">
-               </video>
-             <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-               <source src="./static/videos/videos/geod_1_2_after_reg-ezgif.com-crop-video.mp4"
-                       type="video/mp4">
-             </video>
-             <video id="shiba" id="myVideo" width="100%" height="100%" autoplay controls muted loop playsinline >
-               <source src="./static/videos/videos/geod_1_4_after_reg-ezgif.com-crop-video.mp4"
-                       type="video/mp4">
-             </video>
-             </div>
+    <button type="button" class="geodesic-arrow" id="geodesic-next" aria-label="Next geodesic pair">&#8250;</button>
+  </div>
+  <div class="geodesic-dots" id="geodesic-dots"></div>
+</section>
+<script>
+(function () {
+  const pairs = ['2_3', '5_10', '7_10', '1_6', '1_2', '1_4'];
+  const base = './static/videos/videos/';
+  const before = document.getElementById('geodesic-before');
+  const after = document.getElementById('geodesic-after');
+  const counter = document.getElementById('geodesic-counter');
+  const dots = document.getElementById('geodesic-dots');
+  let current = 0;
+  function updateDots() {
+    Array.from(dots.children).forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+  }
+  function showPair(index) {
+    current = (index + pairs.length) % pairs.length;
+    const pair = pairs[current];
+    before.pause();
+    after.pause();
+    before.src = base + 'geod_' + pair + '_before_reg-ezgif.com-crop-video.mp4';
+    after.src = base + 'geod_' + pair + '_after_reg-ezgif.com-crop-video.mp4';
+    before.load();
+    after.load();
+    before.play().catch(() => {});
+    after.play().catch(() => {});
+    counter.textContent = 'Tree pair ' + pair.replace('_', '–') + ' · Example ' + (current + 1) + ' of ' + pairs.length;
+    updateDots();
+  }
+  pairs.forEach((pair, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'geodesic-dot';
+    dot.setAttribute('aria-label', 'Show tree pair ' + pair.replace('_', '–'));
+    dot.addEventListener('click', () => showPair(i));
+    dots.appendChild(dot);
+  });
+  document.getElementById('geodesic-prev').addEventListener('click', () => showPair(current - 1));
+  document.getElementById('geodesic-next').addEventListener('click', () => showPair(current + 1));
+  updateDots();
+})();
+</script>
 
-        <!--/ Re-rendering. -->
-      </div>
-    </div>
-    <!--/ Matting. -->
     <section class="research-video-section" id="mean-results" aria-labelledby="mean-results-title">
       <!-- Edit the heading and paragraph below to change the section message. -->
       <h3 class="title is-4 research-video-heading" id="mean-results-title">Mean growth trajectories computed for each dataset.</h3>
