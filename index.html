@@ -3,23 +3,11 @@
 <head>
   <meta charset="utf-8"> 
   <meta name="description"
-        content="A Riemannian Framework for the Elastic  Analysis  of the Spatiotemporal Variability in the Shape and Structure of Tree-like 4D Objects">
+        content="H-SRNF: Hierarchical Square-Root Normal Fields for Modelling and Analyzing the Geometric and Structural Variability in Tree-like 4D Objects">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Riemannian Framework for the Elastic  Analysis  of the Spatiotemporal Variability in the Shape and Structure of Tree-like 4D Objects</title>
+  <title>H-SRNF: Hierarchical Square-Root Normal Fields for Modelling and Analyzing the Geometric and Structural Variability in Tree-like 4D Objects</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
+  <meta name="robots" content="noindex, nofollow">
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
@@ -39,6 +27,20 @@
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
   <style>
+    #interpolation-comparison .interpolation-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    #interpolation-comparison .interpolation-viewer {
+      display: block;
+      width: 100%;
+      height: clamp(260px, 40vw, 420px);
+      margin-top: auto;
+      border: 0;
+    }
+
     /* Styles scoped to the mean, modes, and generated video sections. */
     .research-video-section { margin: 3rem 0; }
     .research-video-heading { text-align: center; font-weight: 700; }
@@ -210,6 +212,30 @@
       .geodesic-pair video { height: auto; }
     }
 
+  
+    #mode-results .statistics-nav { display: flex; align-items: center; justify-content: space-between; max-width: 480px; margin: 0 auto 1.25rem; }
+    #mode-results .statistics-mean { max-width: 340px; margin: 0 auto 1.5rem; }
+    #mode-results .statistics-subtitle { margin: 1.5rem 0 1rem; }
+    #mode-results .research-video-grid { align-items: start; }
+    @media (max-width: 767px) {
+      #mode-results .research-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+      #mode-results .research-video-grid video { height: 190px; }
+    }
+
+
+    #representation-results { --representation-height: 350px; margin: 3rem auto; max-width: 960px; text-align: center; }
+    .representation-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; align-items: stretch; min-width: 0; }
+    .representation-panel { min-width: 0; display: flex; flex-direction: column; }
+    .representation-panel h4 { flex: 1 0 auto; font-weight: 700; margin: .5rem 0; min-height: 3em; display: flex; align-items: center; justify-content: center; }
+    .representation-carousel .representation-grid { min-width: 0; }
+    #representation-counter { margin-top: 1rem; }
+    /* Equal outer panels; each iframe's complete viewport is fitted inside. */
+    .representation-viewport { position: relative; width: 100%; height: var(--representation-height); flex: 0 0 var(--representation-height); overflow: hidden; background: white; }
+    .representation-viewer { position: absolute; display: block; left: 50%; top: 50%; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: white; transform-origin: center center; transform: translate(-50%, -50%); }
+    @media (max-width: 767px) {
+      .representation-grid { grid-template-columns: 1fr; }
+      .representation-panel h4 { min-height: 0; }
+    }
   </style>
 </head>
 <body>
@@ -230,118 +256,37 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">A Riemannian Framework for the Elastic  Analysis  of the Spatiotemporal Variability in the Shape and Structure of -like 4D Objects</h1>
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="">Tahmina Khanam</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="">Hamid Laga</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="">Mohammed Bennamoun</a><sup>2</sup>,
-            </span>
-            <span class="author-block">
-              <a href="">Guanjin Wang</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="">Ferdous Sohel</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="">Farid Boussaid</a><sup>2</sup>,
-            </span>
-			  <span class="author-block">
-              <a href="">Gaun Wang </a><sup>3</sup>
-            </span>
-	    <span class="author-block">
-              <a href="">Anuj Srivastava </a><sup>4</sup>
-            </span>
-          </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Murdoch University,</span>
-            <span class="author-block"><sup>2</sup>University of Western Australia,</span>
-		<span class="author-block"><sup>3</sup>Huzhou Normal University,</span>
-            <span class="author-block"><sup>4</sup>Johns Hopkins University</span>
-          </div>
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- PDF Link. -->
-              <span class="link-block">
-                <a href="https://aus01.safelinks.protection.outlook.com/?url=http%3A%2F%2Farxiv.org%2Fabs%2F2509.19048&data=05%7C02%7C34719017%40student.murdoch.edu.au%7C0f2aae666a184d6c956308ddfb097c9a%7Cc00d4c1bcf7b4e93b7c710113a9bc230%7C1%7C0%7C638942740382747194%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=XvRfG%2FuC6cjfrMAurSXoc7xhm6k99agsv61vOb1rEWI%3D&reserved=0"
-
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href="https://www.dropbox.com/scl/fi/qpsyom2rc6if0d88rs2t9/Supplementary_revision1.pdf?rlkey=ygwkeowew1f4p23gz9sp1l5qc&st=ojo91nk8&dl=0"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Supplementary</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href="https://github.com/Tahmina979/4Dtree_shape_with_geometry"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span>
-      
-            </div>
-
-          </div>
+          <h1 class="title is-1 publication-title">H-SRNF: Hierarchical Square-Root Normal Fields for Modelling and Analyzing the Geometric and Structural Variability in Tree-like 4D Objects</h1>
+          <div class="is-size-5 publication-authors">Anonymous Authors</div>
+          <p>Supplementary material for anonymous review</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section">
 
-<div class="container is-max-desktop">
-
-    <div class="column">
-      <!-- Visual Effects. -->
-	<h3 style="text-align: center; font-weight: bold;">Linear interpolation in original tree shape space after registration (shrinkage observed)</h3>
-      <div class="columns is-centered">
-          <div class="column content">
-          
-        <div class="item item-shiba" id="video-container_half">
-          <video id="dollyzoom" id="myVideo" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/videos/linear-original-shape-space-ground-shadow.mp4"
-                    type="video/mp4">
-          </video>
-          
-          </div>
-        </div>
+<section class="section" id="interpolation-comparison" aria-labelledby="interpolation-title">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" id="interpolation-title">Geodesic after Registration</h2>
+    <p class="has-text-centered mb-4">Drag to rotate. Scroll or pinch to zoom.</p>
+    <div class="columns is-variable is-4">
+      <div class="column interpolation-panel">
+        <h3 class="has-text-centered has-text-weight-bold">Linear interpolation in the original shape space (shrinkage observed)</h3>
+        <iframe class="interpolation-viewer"
+                src="./static/videos/videos/original_overlap.html"
+                title="Interactive linear interpolation in original tree shape space"
+                loading="lazy"></iframe>
       </div>
-
-
- <div class="column">
-        <h3 style="text-align: center; font-weight: bold;">Linear interpolation in SRVF space after registration (no shrinkage observed)</h3>
-        <div class="columns is-centered">
-          <div class="column content">
-        <div class="item item-shiba" id="video-container_half">
-            <video id="matting-video" id="myVideo" autoplay controls muted loop playsinline height="100%">
-              <source src="./static/videos/videos/linear-srvf-ground-shadow.mp4"
-                      type="video/mp4">
-            </video>
-            
-        </div>
-          </div>
-
-        </div>
+      <div class="column interpolation-panel">
+        <h3 class="has-text-centered has-text-weight-bold">Linear interpolation in the H-SRNF Space (no shrinkage observed)</h3>
+        <iframe class="interpolation-viewer"
+                src="./static/videos/videos/srvf_overlap.html"
+                title="Interactive linear interpolation in SRVF space"
+                loading="lazy"></iframe>
       </div>
     </div>
+  </div>
 </section>
 
 <section class="section">
@@ -352,7 +297,10 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-          This paper presents a novel computational framework for modelling and analyzing the spatiotemporal shape variability in tree-like 4D objects, i.e.,  3D objects whose shape deforms over time. Tree-like 3D objects, such as botanical trees and plants, deform and grow at different rates. In this process, they bend and stretch their branches and change their branching structure, making their spatiotemporal registration challenging. We address this problem using a Riemannian approach that treats tree-like 3D objects as points in a tree-shape space equipped with a proper metric that quantifies branch bending and stretching as well as topological changes. A 4D tree-like object can then be seen as a trajectory in this space. Thus, the problem of modelling and analyzing the spatiotemporal variability in tree-like 4D objects becomes that of analyzing trajectories embedded in this space. However, performing the spatiotemporal registration and subsequently computing geodesics and statistics on the tree-shape space, which is nonlinear, is not straightforward, as these tasks rely on complex nonlinear optimizations. Our core contribution is the mapping of the tree-like 3D objects to the space of the Extended Square Root Velocity Field (ESRVF) where the complex elastic metric is reduced to the L2 metric. By solving the spatial registration in the ESRVF space, the problem of analyzing tree-like 4D objects becomes that of analyzing elastic trajectories embedded in the ESRVF space.  In this paper, we develop the building blocks that enable such analysis. These include: (1) the spatiotemporal registration of tree-like 4D objects in the presence of large elastic shape deformations, large topological differences, and large variations in their growth rates; (2) the computation of geodesics between tree-like 4D objects; (3) the computation of statistical summaries such as means and modes of variation; and (4) the synthesis of random tree-like 4D objects. We demonstrate the efficiency of the proposed framework using simulated 4D botanical tree models as well as real plants.
+          We propose a novel computational framework for modelling and analyzing the spatiotemporal shape variability of dynamic 4D tree-like objects, i.e., 3D structures whose geometry and branching topology evolve over time. Tree-like 3D objects, such as botanical plants, vascular networks, and neuronal trees, undergo continuous deformation and growth. Throughout this process, branches bend, stretch, and develop new structures, causing substantial changes in both 3D geometry and branching topology. Early methods for analyzing such objects considered only their skeletal structure, ignoring 3D surface geometry, while recent approaches approximate branch geometry using generalized cylinders, limiting their representation power.
+In contrast, our framework faithfully captures complete 3D surface geometry alongside branching structure, enabling full statistical analysis of 4D tree-like shapes. Specifically, we represent a tree-shaped 3D object as a point in a  tree-shape space equipped with a physically motivated Riemannian metric that captures both geometric and topological variations. Under this formulation, a dynamic 4D tree-like object becomes a trajectory within the tree-shape space, reducing spatiotemporal variability analysis to trajectory modelling.
+However, spatiotemporal registration and the subsequent computation of geodesics and statistical quantities in the nonlinear tree-shape space are computationally demanding as these rely on nonlinear optimization. One of our contributions is the mapping of the tree-like 3D objects to the space of  Hierarchical Square Root Normal Field and subsequently the 4D trajectories to Square Root Vector Field (SRVF). 
+This way, the complex elastic metric is reduced to the L2 metric, significantly simplifying the downstream tasks. In particular, once spatial registration is established in the  H-SRNF space, which is Euclidean, the analysis of tree-like 4D objects reduces to the processing of elastic trajectories in the SRVF space. Building on this formulation, we develop a comprehensive pipeline for analyzing the spatiotemporal dynamics of tree-like 4D objects, encompassing spatio-temporal registration under large geometric and topological deformations, geodesic computation, statistical summarization, and the synthesis of novel tree-like 4D shapes. We evaluate the proposed framework on both synthetic tree-like 4D models and real plant datasets that exhibit complex geometric and topological evolution over time.
           </p>
         </div>
       </div>
@@ -366,29 +314,161 @@
 
 <div class="container is-max-desktop">
 
+<!-- Interactive representation comparison -->
+<section id="representation-results" aria-labelledby="representation-title">
+  <h3 class="title is-4" id="representation-title">Representation</h3>
+  <p class="has-text-centered mb-4">Drag to rotate. Scroll or pinch to zoom.</p>
+  <div class="geodesic-carousel representation-carousel">
+    <button type="button" class="geodesic-arrow" id="representation-prev" aria-label="Previous representation example">&#8249;</button>
+    <div class="representation-grid">
+      <div class="representation-panel">
+        <h4>Original Tree</h4>
+        <div class="representation-viewport">
+          <iframe id="representation-original" class="representation-viewer" title="Original tree interactive viewer" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="representation-panel">
+        <h4>Our Representation</h4>
+        <div class="representation-viewport">
+          <iframe id="representation-our" class="representation-viewer" title="Our representation interactive viewer" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="representation-panel">
+        <h4>
+    <span>Representation of 
+        <a href="https://ieeexplore.ieee.org/abstract/document/11664282" target="_blank"
+           rel="noopener noreferrer"
+           style="display: inline; color: #007bff; text-decoration: none;">
+            Khanam et al. (TPAMI 2026)
+        </a>
+    </span>
+</h4>
+        <div class="representation-viewport">
+          <iframe id="representation-radial" class="representation-viewer" title="Radial-based representation interactive viewer" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="geodesic-arrow" id="representation-next" aria-label="Next representation example">&#8250;</button>
+  </div>
+  <p id="representation-counter" class="has-text-centered" aria-live="polite"></p>
+  <div class="geodesic-dots" id="representation-dots"></div>
+</section>
+<script>
+(function () {
+  // Adjust all six scales independently (0 < scale <= 1).
+  // The aspect setting is the minimum internal viewport width / height.
+  // Increase it for wide shapes that are clipped in narrow HTML viewers.
+  // Set aspect to 0 to use the natural panel aspect ratio.
+  const sets = [
+    {
+      original: 'PC1_interactive.html',
+      our: 'T1_surf.html',
+      radial: 'T1_rad.html',
+      originalScale: 1.0, ourScale: 0.65, radialScale: 0.65,
+      originalAspect: 1.0, ourAspect: 1.0, radialAspect: 1.0
+    },
+    {
+      original: 'PC7_interactive.html',
+      our: 'T7_surf.html',
+      radial: 'T7_rad.html',
+      originalScale: 0.65, ourScale: 1.0, radialScale: 1.0,
+      originalAspect: 1.0, ourAspect: 1.0, radialAspect: 1.0
+    }
+  ];
+  const base = './static/videos/videos/';
+  const original = document.getElementById('representation-original');
+  const our = document.getElementById('representation-our');
+  const radial = document.getElementById('representation-radial');
+  const prev = document.getElementById('representation-prev');
+  const next = document.getElementById('representation-next');
+  const counter = document.getElementById('representation-counter');
+  const dots = document.getElementById('representation-dots');
+  let current = -1;
+
+  function fitViewer(frame, scale, aspect) {
+    const panel = frame.parentElement;
+    const w = panel.clientWidth;
+    const h = panel.clientHeight;
+    if (!w || !h) return;
+    // Give responsive child viewers enough horizontal room before fitting
+    // their entire rectangular viewport into the equal-sized outer panel.
+    const innerW = Math.max(w, Math.ceil(h * Math.max(0, aspect)));
+    const innerH = h;
+    const fit = Math.min(w / innerW, h / innerH);
+    const displayScale = Math.min(1, Math.max(0.05, scale));
+    frame.style.width = innerW + 'px';
+    frame.style.height = innerH + 'px';
+    frame.style.transform = 'translate(-50%, -50%) scale(' +
+      (fit * displayScale) + ')';
+  }
+
+  function fitViewers() {
+    if (current < 0) return;
+    const set = sets[current];
+    fitViewer(original, set.originalScale, set.originalAspect);
+    fitViewer(our, set.ourScale, set.ourAspect);
+    fitViewer(radial, set.radialScale, set.radialAspect);
+  }
+
+  function showSet(index) {
+    const selected = (index + sets.length) % sets.length;
+    if (selected === current) return;
+    current = selected;
+    const set = sets[current];
+    original.src = base + set.original;
+    our.src = base + set.our;
+    radial.src = base + set.radial;
+    fitViewers();
+    counter.textContent = 'Example ' + (current + 1) + ' of ' + sets.length;
+    Array.from(dots.children).forEach((dot, i) =>
+      dot.setAttribute('aria-current', String(i === current)));
+  }
+
+  sets.forEach((set, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'geodesic-dot';
+    dot.setAttribute('aria-label', 'Show representation example ' + (i + 1));
+    dot.addEventListener('click', () => showSet(i));
+    dots.appendChild(dot);
+  });
+  prev.disabled = next.disabled = sets.length < 2;
+  prev.addEventListener('click', () => showSet(current - 1));
+  next.addEventListener('click', () => showSet(current + 1));
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(fitViewers);
+    [original, our, radial].forEach(frame => observer.observe(frame.parentElement));
+  } else {
+    window.addEventListener('resize', fitViewers);
+  }
+  showSet(0);
+})();
+</script>
+
 <!-- Paired spatial registration carousel -->
 <section id="spatial-results" aria-labelledby="spatial-title">
   <h3 class="title is-4" id="spatial-title">Spatial Registration</h3>
   <div class="geodesic-carousel">
     <button type="button" class="geodesic-arrow" id="spatial-prev" aria-label="Previous spatial registration pair">&#8249;</button>
     <div class="geodesic-pair">
-      <h4>Before spatial registration (geodesic shrinkage)</h4>
-      <video id="spatial-before" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/sample1-before-registration-thin-ground-shadow.mp4"></video>
-      <h4>After spatial registration (natural geodesic)</h4>
-      <video id="spatial-after" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/sample1-after-registration-thin-ground-shadow.mp4"></video>
+      <h4>Before spatial registration (distorted 3D geodesic)</h4>
+      <video id="spatial-before" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/T7_3_6_before_reg.mp4"></video>
+      <h4>After spatial registration (natural 3D geodesic)</h4>
+      <video id="spatial-after" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/T7_3_6_after_reg.mp4"></video>
     </div>
     <button type="button" class="geodesic-arrow" id="spatial-next" aria-label="Next spatial registration pair">&#8250;</button>
   </div>
+  <p id="spatial-counter" class="has-text-centered" aria-live="polite"></p>
   <div class="geodesic-dots" id="spatial-dots"></div>
 </section>
 <script>
 (function () {
   // Add additional before/after filename pairs here when available.
   const pairs = [
-    ['sample1-before-registration-thin-ground-shadow.mp4', 'sample1-after-registration-thin-ground-shadow.mp4'],
-    // ['sample2-before-registration-thin-ground-shadow.mp4', 'sample2-after-registration-thin-ground-shadow.mp4'],
-	   ['sample10_before.mp4', 'sample10_after.mp4'],
-    // ['sample10_before.mp4', 'sample10_after.mp4'],
+    ['T7_3_6_before_reg.mp4', 'T7_3_6_after_reg.mp4'],
+    // ['T7_3_6_before_reg.mp4', 'T7_3_6_after_reg.mp4'],
+	   ['T1_4_6_before.mp4', 'T1_4_6_after.mp4'],
+    // ['T1_4_6_before.mp4', 'T1_4_6_after.mp4'],
   ];
   const base = './static/videos/videos/';
   const before = document.getElementById('spatial-before');
@@ -436,19 +516,20 @@
     <button type="button" class="geodesic-arrow" id="geodesic-prev" aria-label="Previous geodesic pair">&#8249;</button>
     <div class="geodesic-pair">
       <h4>Before spatiotemporal registration</h4>
-      <p>We notice significant shrinkage before spatiotemporal registration.</p>
-      <video id="geodesic-before" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/geod_2_3_before_reg-ezgif.com-crop-video.mp4"></video>
+      <p>We notice significant distortion before spatiotemporal registration.</p>
+      <video id="geodesic-before" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/geod_1_7_befr_reg.mp4"></video>
       <h4>After spatiotemporal registration</h4>
       <p>We notice natural deformation between two growing 4D plants after spatiotemporal registration.</p>
-      <video id="geodesic-after" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/geod_2_3_after_reg-ezgif.com-crop-video.mp4"></video>
+      <video id="geodesic-after" autoplay controls muted loop playsinline preload="metadata" src="./static/videos/videos/geod_1_7_aftr_reg.mp4"></video>
     </div>
     <button type="button" class="geodesic-arrow" id="geodesic-next" aria-label="Next geodesic pair">&#8250;</button>
   </div>
+  <p id="geodesic-counter" class="has-text-centered" aria-live="polite"></p>
   <div class="geodesic-dots" id="geodesic-dots"></div>
 </section>
 <script>
 (function () {
-  const pairs = ['2_3', '5_10', '7_10', '1_6', '1_2', '1_4'];
+  const pairs = ['1_7', '5_6','7_1'];
   const base = './static/videos/videos/';
   const before = document.getElementById('geodesic-before');
   const after = document.getElementById('geodesic-after');
@@ -463,8 +544,8 @@
     const pair = pairs[current];
     before.pause();
     after.pause();
-    before.src = base + 'geod_' + pair + '_before_reg-ezgif.com-crop-video.mp4';
-    after.src = base + 'geod_' + pair + '_after_reg-ezgif.com-crop-video.mp4';
+    before.src = base + 'geod_' + pair + '_befr_reg.mp4';
+    after.src = base + 'geod_' + pair + '_aftr_reg.mp4';
     before.load();
     after.load();
     before.play().catch(() => {});
@@ -482,203 +563,193 @@
   });
   document.getElementById('geodesic-prev').addEventListener('click', () => showPair(current - 1));
   document.getElementById('geodesic-next').addEventListener('click', () => showPair(current + 1));
+  counter.textContent = 'Tree pair ' + pairs[current].replace('_', '–') + ' · Example 1 of ' + pairs.length;
   updateDots();
 })();
 </script>
 
-    <section class="research-video-section" id="mean-results" aria-labelledby="mean-results-title">
-      <!-- Edit the heading and paragraph below to change the section message. -->
-      <h3 class="title is-4 research-video-heading" id="mean-results-title">Mean growth trajectories computed for each dataset.</h3>
-      <div class="research-video-grid">
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 1: mean 4D tree</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 1: mean 4D tree">
-              <source src="./static/videos/videos/mean_set1.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 2: mean 4D tree</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 2: mean 4D tree">
-              <source src="./static/videos/videos/mean_set2.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 3: mean 4D tree</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 3: mean 4D tree">
-              <source src="./static/videos/videos/mean_set3.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-      </div>
-    </section>
-
     <section class="research-video-section" id="mode-results" aria-labelledby="mode-results-title">
-      <!-- Edit the heading and paragraph below to change the section message. -->
-      <h3 class="title is-4 research-video-heading" id="mode-results-title">Modes of variation in the first principal direction of each set</h3>
-      <p class="research-video-intro">Each row shows at a specific std. value across three sets.</p>
-      <div class="research-video-grid">
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 1: std. +1.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 1: variation 1">
-              <source src="./static/videos/videos/mode1_set1.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 2: std. +1.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 2: variation 1">
-              <source src="./static/videos/videos/mode1_set2.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 3: std. +1.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 3: variation 1">
-              <source src="./static/videos/videos/mode1_set3.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 1: std. +1</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 1: variation 2">
-              <source src="./static/videos/videos/mode2_set1.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 2: std. +1</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 2: variation 2">
-              <source src="./static/videos/videos/mode2_set2.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 3: std. +1</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 3: variation 2">
-              <source src="./static/videos/videos/mode2_set3.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 1: std. +0.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 1: variation 3">
-              <source src="./static/videos/videos/mode3_set1.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 2: std. +0.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 2: variation 3">
-              <source src="./static/videos/videos/mode3_set2.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 3: std. +0.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 3: variation 3">
-              <source src="./static/videos/videos/mode3_set3.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 1: std. -0.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 1: variation 5">
-              <source src="./static/videos/videos/mode5_set1.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 2: std. -0.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 2: variation 5">
-              <source src="./static/videos/videos/mode5_set2.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 3: std. -0.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 3: variation 5">
-              <source src="./static/videos/videos/mode5_set3.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 1: std. -1</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 1: variation 6">
-              <source src="./static/videos/videos/mode6_set1.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 2: std. -1</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 2: variation 6">
-              <source src="./static/videos/videos/mode6_set2.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 3: std. -1</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 3: variation 6">
-              <source src="./static/videos/videos/mode6_set3.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 1: std. -1.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 1: variation 7">
-              <source src="./static/videos/videos/mode7_set1.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 2: std. -1.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 2: variation 7">
-              <source src="./static/videos/videos/mode7_set2.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-          <figure class="research-video-card">
-            <!-- Edit this heading to change the message above this video. -->
-            <h4 class="research-video-label">Set 3: std. -1.5</h4>
-            <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 3: variation 7">
-              <source src="./static/videos/videos/mode7_set3.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-          </figure>
-      </div>
-    </section>
+  <h3 class="title is-4 research-video-heading" id="mode-results-title">Statistical Shape Analysis</h3>
+  <p class="research-video-intro">Mean growth trajectories and variations along principal directions of each dataset.</p>
+  <div class="statistics-nav">
+    <button type="button" class="geodesic-arrow" id="stats-prev" aria-label="Previous dataset">&#8249;</button>
+    <h4 id="stats-counter" aria-live="polite" class="has-text-weight-bold">Set 1 (Tomato plants, view 1)</h4>
+    <button type="button" class="geodesic-arrow" id="stats-next" aria-label="Next dataset">&#8250;</button>
+  </div>
+  <figure class="research-video-card statistics-mean">
+    <h4 class="research-video-label">Mean growth trajectory</h4>
+    <video id="stats-mean" autoplay controls muted loop playsinline preload="metadata"></video>
+  </figure>
+  <h4 id="stats-direction" class="research-video-label statistics-subtitle">Variations along the first principal direction</h4>
+  <div class="research-video-grid">
+    <figure class="research-video-card">
+      <h4 class="research-video-label">-1.5 std.</h4>
+      <video data-mode="1" autoplay controls muted loop playsinline preload="metadata" aria-label="Variation +1.5 standard deviations"></video>
+    </figure>
+    <figure class="research-video-card">
+      <h4 class="research-video-label">-1 std.</h4>
+      <video data-mode="2" autoplay controls muted loop playsinline preload="metadata" aria-label="Variation +1 standard deviations"></video>
+    </figure>
+    <figure class="research-video-card">
+      <h4 class="research-video-label">-0.5 std.</h4>
+      <video data-mode="3" autoplay controls muted loop playsinline preload="metadata" aria-label="Variation +0.5 standard deviations"></video>
+    </figure>
+    <figure class="research-video-card">
+      <h4 class="research-video-label">+0.5 std.</h4>
+      <video data-mode="5" autoplay controls muted loop playsinline preload="metadata" aria-label="Variation −0.5 standard deviations"></video>
+    </figure>
+    <figure class="research-video-card">
+      <h4 class="research-video-label">+1.0 std.</h4>
+      <video data-mode="6" autoplay controls muted loop playsinline preload="metadata" aria-label="Variation −1 standard deviations"></video>
+    </figure>
+    <figure class="research-video-card">
+      <h4 class="research-video-label">+1.5 std.</h4>
+      <video data-mode="7" autoplay controls muted loop playsinline preload="metadata" aria-label="Variation −1.5 standard deviations"></video>
+    </figure>
+  </div>
+  <div class="geodesic-dots" id="stats-dots"></div>
+</section>
+<script>
+(function () {
+  const base = './static/videos/videos/';
+  // Add further datasets here, using their existing video filenames.
+  const sets = [
+   {
+      id: 1,
+      direction: 'first',
+      label: 'Set 1 (Tomato plants, view 1)',
+      mean: 'mean_pheno_view2.mp4',
+      modes: {
+       1: 'mode1_pheno-1.5_view2.mp4', // +1.5 std.
+        2: 'mode1_pheno-1.0_view2.mp4', // +1.0 std.
+        3: 'mode1_pheno-0.5_view2.mp4', // +0.5 std.
+        5: 'mode1_pheno0.5_view2.mp4', // -0.5 std.
+        6: 'mode1_pheno1.0_view2.mp4', // -1.0 std.
+        7: 'mode1_pheno1.5_view2.mp4', // -1.5 std.
+
+      }
+    },    
+   {
+      id: 2,
+      direction: 'first',
+      label: 'Set 1 (Tomato plants, view 2)',
+      mean: 'mean_pheno.mp4',
+      modes: {
+        1: 'mode1_pheno-1.5.mp4', // +1.5 std.
+        2: 'mode1_pheno-1.0.mp4', // +1.0 std.
+        3: 'mode1_pheno-0.5.mp4', // +0.5 std.
+        5: 'mode1_pheno0.5.mp4', // -0.5 std.
+        6: 'mode1_pheno1.0.mp4', // -1.0 std.
+        7: 'mode1_pheno1.5.mp4', // -1.5 std.
+      }
+    },
+    {
+      id: 3,
+      direction: 'second',
+      label: 'Set 1 (Tomato plants, view 1)',
+      mean: 'mean_pheno_view2.mp4',
+      modes: {
+        1: 'mode2_pheno-1.5_view2.mp4', // +1.5 std.
+        2: 'mode2_pheno-1.0_view2.mp4', // +1.0 std.
+        3: 'mode2_pheno-0.5_view2.mp4', // +0.5 std.
+        5: 'mode2_pheno0.5_view2.mp4', // -0.5 std.
+        6: 'mode2_pheno1.0_view2.mp4', // -1.0 std.
+        7: 'mode2_pheno1.5_view2.mp4', // -1.5 std.
+      }
+    },
+   {
+      id: 4,
+      direction: 'second',
+      label: 'Set 1 (Tomato plants, view 2)',
+      mean: 'mean_pheno.mp4',
+      modes: {
+        1: 'mode2_pheno-1.5.mp4', // +1.5 std.
+        2: 'mode2_pheno-1.0.mp4', // +1.0 std.
+        3: 'mode2_pheno-0.5.mp4', // +0.5 std.
+        5: 'mode2_pheno0.5.mp4', // -0.5 std.
+        6: 'mode2_pheno1.0.mp4', // -1.0 std.
+        7: 'mode2_pheno1.5.mp4', // -1.5 std.
+      }
+    },
+    {
+      id: 5,
+      direction: 'first',
+      label: 'Set 2 (Botanical trees)',
+      mean: 'mean_BTREE.mp4',
+      modes: {
+        1: 'mode1_BTREE-1.5.mp4', // +1.5 std.
+        2: 'mode1_BTREE-1.0.mp4', // +1.0 std.
+        3: 'mode1_BTREE-0.5.mp4', // +0.5 std.
+        5: 'mode1_BTREE0.5.mp4', // -0.5 std.
+        6: 'mode1_BTREE1.0.mp4', // -1.0 std.
+        7: 'mode1_BTREE1.5.mp4', // -1.5 std.
+      }
+    },
+   {
+      id: 6,
+      direction: 'second',
+      label: 'Set 2 (Botanical trees)',
+      mean: 'mean_BTREE.mp4',
+      modes: {
+        1: 'mode2_BTREE-1.5.mp4', // +1.5 std.
+        2: 'mode2_BTREE-1.0.mp4', // +1.0 std.
+        3: 'mode2_BTREE-0.5.mp4', // +0.5 std.
+        5: 'mode2_BTREE0.5.mp4', // -0.5 std.
+        6: 'mode2_BTREE1.0.mp4', // -1.0 std.
+        7: 'mode2_BTREE1.5.mp4', // -1.5 std.
+      }
+    },
+
+  ];
+  const section = document.getElementById('mode-results');
+  const mean = document.getElementById('stats-mean');
+  const modes = Array.from(section.querySelectorAll('video[data-mode]'));
+  const dots = document.getElementById('stats-dots');
+  let current = -1;
+  function updateUI() {
+    document.getElementById('stats-counter').textContent = sets[current].label;
+    document.getElementById('stats-direction').textContent = `Variations along the ${sets[current].direction} principal direction`;
+    Array.from(dots.children).forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+  }
+  function showSet(index) {
+    const selected = (index + sets.length) % sets.length;
+    if (selected === current) return;
+    current = selected;
+    const set = sets[current];
+    const videos = [mean, ...modes];
+    videos.forEach(video => video.pause());
+    mean.src = base + set.mean;
+    modes.forEach(video => {
+      video.src = base + set.modes[video.dataset.mode];
+    });
+    videos.forEach(video => video.load());
+    videos.forEach(video => video.play().catch(() => {}));
+    updateUI();
+  }
+  sets.forEach((set, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'geodesic-dot';
+    dot.setAttribute('aria-label', `Show dataset ${set.id}`);
+    dot.addEventListener('click', () => showSet(i));
+    dots.appendChild(dot);
+  });
+  document.getElementById('stats-prev').addEventListener('click', () => showSet(current - 1));
+  document.getElementById('stats-next').addEventListener('click', () => showSet(current + 1));
+  showSet(0);
+})();
+</script>
 
     <section class="research-video-section" id="generated-results" aria-labelledby="generated-results-title">
       <!-- Edit the heading and paragraph below to change the section message. -->
-      <h3 class="title is-4 research-video-heading" id="generated-results-title">New growth trajectories sampled from the learned statistical models.</h3>
+      <h3 class="title is-4 research-video-heading" id="generated-results-title">New 4D tree-shapes sampled from the learned statistical models</h3>
       
       <div class="research-video-grid">
           <figure class="research-video-card">
             <!-- Edit this heading to change the message above this video. -->
          
             <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 1: generated sample 1">
-              <source src="./static/videos/videos/sample1_from_set1.mp4" type="video/mp4">
+              <source src="./static/videos/videos/rand_sample1.mp4" type="video/mp4">
               Your browser does not support HTML video.
             </video>
           </figure>
@@ -686,7 +757,7 @@
             <!-- Edit this heading to change the message above this video. -->
             
             <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 2: generated sample 1">
-              <source src="./static/videos/videos/sample1_from_set2.mp4" type="video/mp4">
+              <source src="./static/videos/videos/rand_sample_pheno.mp4" type="video/mp4">
               Your browser does not support HTML video.
             </video>
           </figure>
@@ -695,7 +766,7 @@
             <!-- Edit this heading to change the message above this video. -->
             
             <video autoplay controls muted loop playsinline preload="metadata" aria-label="Set 1: generated sample 2">
-              <source src="./static/videos/videos/sample2_from_set1.mp4" type="video/mp4">
+              <source src="./static/videos/videos/rand_sample2.mp4" type="video/mp4">
               Your browser does not support HTML video.
             </video>
           </figure>
@@ -704,34 +775,9 @@
 
   </div>
 </section>
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@misc{khanam2025riemannianframeworkelasticanalysis,
-      title={A Riemannian Framework for the Elastic Analysis of the Spatiotemporal Variability in the Shape and Structure of Tree-like 4D Objects}, 
-      author={Tahmina Khanam and Hamid Laga and Mohammed Bennamoun and Guanjin Wang and Ferdous Sohel and Farid Boussaid and Guan Wang and Anuj Srivastava},
-      year={2025},
-      eprint={2509.19048},
-      archivePrefix={arXiv},
-      primaryClass={cs.CG},
-      url={https://arxiv.org/abs/2509.19048}, 
-}</code></pre>
-  </div>
-</section>
-
-
 <footer class="footer">
   <div class="container">
-    <div class="content has-text-centered">
-      <a class="icon-link"
-         href="https://aus01.safelinks.protection.outlook.com/?url=http%3A%2F%2Farxiv.org%2Fabs%2F2509.19048&data=05%7C02%7C34719017%40student.murdoch.edu.au%7C9271908dbc4f4aa56f1f08ddfb0b0404%7Cc00d4c1bcf7b4e93b7c710113a9bc230%7C1%7C0%7C638942746923565090%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=Vz08HI97HUS3uo9gOZClixLBOqU%2FwsAa06HxQ9oYCcI%3D&reserved=0">
-        <i class="fas fa-file-pdf"></i>
-      </a>
-      <a class="icon-link" href="https://github.com/Tahmina979/4Dtree_shape_with_geometry" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-    </div>
-    <div class="columns is-centered">
+<div class="columns is-centered">
       <div class="column is-8">
         <div class="content">
           <p>
